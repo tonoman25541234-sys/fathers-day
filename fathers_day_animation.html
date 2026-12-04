@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b27">
+<title>จดหมายถึงพ่อ | สุขสันต์วันพ่อ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Pridi:wght@400;500;600&display=swap');
+:root{--ink:#173a32;--deep:#102b27;--gold:#e7bd68;--cream:#fff8e9;--paper:#fffdf5;--muted:#718078}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Kanit',sans-serif;background:radial-gradient(ellipse at 50% 0%,#416c55 0,#1d493c 38%,#102b27 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:31px 31px}
+.wrap{width:min(100% - 28px,760px);margin:auto;padding:36px 0 60px;position:relative}
+.top{text-align:center;color:#fff4d9;margin-bottom:24px;animation:rise .9s both}
+.date{font-size:13px;letter-spacing:2px;color:#e9c77e}
+h1{font-family:'Pridi',serif;font-size:clamp(34px,8vw,56px);line-height:1.15;margin:9px 0 5px;font-weight:600}
+.subtitle{color:#d8e4d7;font-size:14px;font-weight:300}
+.panel{background:rgba(255,248,233,.97);border:1px solid rgba(255,226,167,.75);border-radius:28px;padding:clamp(20px,5vw,38px);box-shadow:0 24px 80px #071c1880;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid #e8d9b8;border-radius:21px;pointer-events:none}
+.inner{position:relative;z-index:1}
+.section-label{text-align:center;font-size:13px;letter-spacing:1px;color:#8b7447}
+.envelope-area{display:grid;place-items:center;padding:25px 0 15px}
+.envelope{width:min(280px,78vw);height:178px;position:relative;border:0;background:transparent;cursor:pointer;perspective:900px;filter:drop-shadow(0 13px 12px #273c3028);transition:transform .25s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:0;background:#d8a95c;border-radius:9px}
+.env-paper{position:absolute;left:8%;top:8%;width:84%;height:82%;background:#fffdf5;border-radius:5px;display:grid;place-items:center;color:#8b7042;font-family:'Pridi',serif;font-size:22px;transition:transform .9s;box-shadow:0 2px 9px #6b4d2822}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f0cf88,#d5a452);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.env-flap{position:absolute;inset:0;background:#f7dda0;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:58%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#a64c3d;color:#fff3d8;font-size:20px;box-shadow:0 3px 9px #70402b55}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .env-paper{transform:translateY(-95px);transition-delay:.35s}
+.tap-hint{font-size:13px;color:#897c66;text-align:center;margin-top:2px}
+.garden{margin:28px auto 0;text-align:center;padding:20px 12px 15px;background:linear-gradient(180deg,#f7f0dc,#f2ead2);border-radius:20px;border:1px solid #e8dcc0}
+.garden h2{font-family:'Pridi',serif;font-size:25px;margin:0 0 3px}
+.garden p{margin:0;color:#7e806d;font-size:13px}
+.flower-stage{height:145px;display:flex;justify-content:center;align-items:end;position:relative}
+.stem{width:7px;height:0;background:linear-gradient(90deg,#3f794c,#77a45b);border-radius:8px;position:absolute;bottom:12px;transition:height 1s ease}
+.leaf{position:absolute;width:38px;height:18px;background:#79a45f;border-radius:100% 0 100% 0;bottom:54px;opacity:0;transform:scale(.2);transition:all .7s}
+.leaf.left{left:calc(50% - 39px);transform-origin:right bottom}
+.leaf.right{left:calc(50% + 1px);transform:scale(.2) rotate(35deg);transform-origin:left bottom;border-radius:0 100% 0 100%}
+.bloom{position:absolute;bottom:102px;width:88px;height:88px;transform:scale(.05) rotate(-20deg);opacity:0;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.petal{position:absolute;left:31px;top:2px;width:27px;height:43px;border-radius:60% 60% 45% 45%;background:linear-gradient(#ffdf65,#e9a92e);transform-origin:50% 42px;box-shadow:inset 0 2px 5px #fff8a8}
+.petal:nth-child(2){transform:rotate(60deg)}.petal:nth-child(3){transform:rotate(120deg)}.petal:nth-child(4){transform:rotate(180deg)}.petal:nth-child(5){transform:rotate(240deg)}.petal:nth-child(6){transform:rotate(300deg)}
+.center{position:absolute;width:24px;height:24px;border-radius:50%;background:#8d542d;left:32px;top:32px;border:4px dotted #f8d76d}
+.flower-stage.bloomed .stem{height:92px}.flower-stage.bloomed .leaf{opacity:1;transform:scale(1)}.flower-stage.bloomed .leaf.right{transform:scale(1) rotate(35deg)}.flower-stage.bloomed .bloom{opacity:1;transform:scale(1) rotate(0)}
+.water-btn,.again{border:0;border-radius:999px;padding:11px 24px;background:linear-gradient(135deg,#1c5747,#10372e);color:#fff7e6;font:500 15px 'Kanit';cursor:pointer;box-shadow:0 5px 14px #123c302b;transition:.2s}
+.water-btn:hover,.again:hover{transform:translateY(-2px);box-shadow:0 8px 18px #123c3040}
+.water-btn:disabled{opacity:.65;cursor:default;transform:none}
+.counter{font-size:12px;color:#897c66;margin:9px 0 0}
+.letter{margin:24px auto 0;max-width:570px;background:#fffdf7;border:1px solid #eadfc8;border-radius:18px;padding:25px 24px;box-shadow:0 8px 25px #58421c0d;opacity:0;max-height:0;overflow:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,max-height 1s,padding .5s}
+.letter.show{opacity:1;max-height:650px;transform:translateY(0)}
+.letter h2{text-align:center;font:600 29px 'Pridi';margin:0 0 13px;color:#9b6a2e}
+.letter p{font:400 17px/1.95 'Pridi',serif;color:#4f5146;margin:0}
+.sign{text-align:right;margin-top:14px!important;color:#9b6a2e!important}
+.letter-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.again{background:#e9d5a8;color:#4d3c22;box-shadow:none}
+.footer{text-align:center;color:#e7d7b1;font-size:12px;margin:22px 0 0}
+.spark{position:fixed;pointer-events:none;font-size:18px;animation:floatUp 1.5s ease-out forwards;z-index:10}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{to{opacity:0;transform:translateY(-110px) rotate(35deg)}}
+@media(max-width:480px){.wrap{padding-top:25px}.panel{border-radius:22px}.letter{padding:20px 17px}.letter p{font-size:16px}.garden{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="date">๕ ธันวาคม · วันพ่อแห่งชาติ</div>
+    <h1>มีจดหมายถึงพ่อ</h1>
+    <div class="subtitle">บางคำอาจพูดยาก แต่เขียนจากใจได้เสมอ</div>
+  </header>
+  <section class="panel">
+    <div class="inner">
+      <div class="section-label">จดหมายพิเศษ · 1 ฉบับ</div>
+      <div class="envelope-area">
+        <button class="envelope" id="envelope" aria-label="เปิดซองจดหมาย">
+          <div class="env-back"></div><div class="env-paper">ถึง พ่อ</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
+        </button>
+        <div class="tap-hint" id="tapHint">แตะที่ซองเพื่อเปิดอ่าน</div>
+      </div>
+      <section class="garden">
+        <h2>ก่อนอ่าน ช่วยรดน้ำ</h2>
+        <p>ให้ดอกพุทธรักษาค่อย ๆ บานหน่อยนะ</p>
+        <div class="flower-stage" id="flowerStage">
+          <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+          <div class="bloom"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div>
+        </div>
+        <button class="water-btn" id="waterBtn">💧 รดน้ำ</button>
+        <div class="counter" id="counter">แตะอีก 3 ครั้ง ให้ดอกไม้บานครบ</div>
+      </section>
+      <article class="letter" id="letter">
+        <h2>สุขสันต์วันพ่อ</h2>
+        <p id="letterText">ถึง พ่อ<br><br>ขอบคุณที่เป็นพ่อของลูกนะ ขอบคุณทุกความเหน็ดเหนื่อยและทุกสิ่งที่พ่อทำเพื่อครอบครัว ขอบคุณคำสอนและกำลังใจที่ทำให้ลูกเติบโตขึ้น แม้บางครั้งเราอาจไม่ได้พูดคำว่ารักกันบ่อย ๆ แต่ลูกอยากให้พ่อรู้ว่าลูกยังรักและภูมิใจในตัวพ่อเสมอ ขอให้พ่อสุขภาพแข็งแรง มีความสุข และมีรอยยิ้มในทุก ๆ วันนะ<br><br>รักพ่อครับ</p>
+        <p class="sign">จาก ลูก ❤️</p>
+        <div class="letter-actions"><button class="again" id="againBtn">↻ อ่านอีกครั้ง</button></div>
+      </article>
+    </div>
+  </section>
+  <footer class="footer">ดอกพุทธรักษาสีเหลือง · แทนความรักและความกตัญญูในวันพ่อ</footer>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const hint=document.getElementById('tapHint');
+const flower=document.getElementById('flowerStage');
+const water=document.getElementById('waterBtn');
+const counter=document.getElementById('counter');
+const letter=document.getElementById('letter');
+const again=document.getElementById('againBtn');
+let opened=false, watered=0;
+function burst(x,y){for(let i=0;i<9;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✨','🌼','💛','✦'][i%4];s.style.left=(x+(Math.random()-.5)*110)+'px';s.style.top=(y+(Math.random()-.5)*35)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1600)}}
+envelope.addEventListener('click',()=>{opened=!opened;envelope.classList.toggle('open',opened);hint.textContent=opened?'เปิดซองแล้ว · รดน้ำให้ดอกไม้บานก่อนอ่านนะ':'แตะที่ซองเพื่อเปิดอ่าน';if(opened&&watered===3)showLetter()});
+water.addEventListener('click',()=>{if(watered>=3)return;watered++;const r=water.getBoundingClientRect();burst(r.left+r.width/2,r.top);if(watered===3){flower.classList.add('bloomed');water.textContent='🌼 ดอกไม้บานแล้ว';water.disabled=true;counter.textContent='ขอบคุณที่ช่วยให้ดอกไม้บาน';if(opened)showLetter()}else{counter.textContent=`รดน้ำแล้ว ${watered}/3 ครั้ง · อีก ${3-watered} ครั้ง`;water.textContent='💧 รดน้ำอีกครั้ง'}});
+function showLetter(){letter.classList.add('show');setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'center'}),350);burst(innerWidth/2,innerHeight*.55)}
+again.addEventListener('click',()=>{letter.classList.remove('show');opened=false;watered=0;envelope.classList.remove('open');flower.classList.remove('bloomed');water.disabled=false;water.textContent='💧 รดน้ำ';counter.textContent='แตะอีก 3 ครั้ง ให้ดอกไม้บานครบ';hint.textContent='แตะที่ซองเพื่อเปิดอ่าน';window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
